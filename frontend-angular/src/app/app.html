@@ -1,0 +1,12 @@
+<header class="bar">
+  <a routerLink="/" class="brand" aria-label="Photo to 3D, home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 56 19v26L32 58 8 45V19Z M8 19l24 13 24-13 M32 32v26" /></svg>
+    Photo → 3D
+  </a>
+  @if (mock) {
+    <span class="mock" title="environment.useMock = true">Demo<span class="mock-long"> mode: simulated backend</span></span>
+  }
+</header>
+<main>
+  <router-outlet />
+</main>

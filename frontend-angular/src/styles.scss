@@ -1,0 +1,33 @@
+:root {
+  --plaster: #dcdfe3;
+  --panel: #e9ebee;
+  --grid: rgb(22 26 44 / 0.06);
+  --line: #c3c7cd;
+  --ink: #161a2c;
+  --ink-soft: #4f5466;
+  --clay: #b5aea3;
+  --accent: #d1306f;
+  --accent-deep: #a8205a;
+  --wire: #1f8fa6;
+  --wire-deep: #136a7c;
+  --font-display: 'Unbounded', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--plaster);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

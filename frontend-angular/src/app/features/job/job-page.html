@@ -1,0 +1,45 @@
+<header class="head">
+  <div>
+    <h1>{{ statusLabel() }}</h1>
+    <p class="job-id">Job {{ id() }}</p>
+  </div>
+  <a routerLink="/" class="back">New photo</a>
+</header>
+
+<div
+  class="progress"
+  role="progressbar"
+  aria-label="Generation progress"
+  [attr.aria-valuenow]="store.progress()"
+  aria-valuemin="0"
+  aria-valuemax="100"
+>
+  <span [style.width.%]="store.progress()"></span>
+</div>
+
+<section class="stage">
+  <app-model-viewer class="viewer" [glbUrl]="store.artifacts()?.glbUrl ?? null" />
+
+  @if (session.sourcePreview(); as src) {
+    <figure class="source">
+      <img [src]="src" alt="Source photo" />
+      <figcaption>Source photo</figcaption>
+    </figure>
+  }
+
+  @if (store.artifacts(); as a) {
+    <div class="downloads">
+      <a class="btn" [href]="a.glbUrl" download="model.glb">Download .glb</a>
+      @if (a.blendUrl) {
+        <a class="btn ghost" [href]="a.blendUrl" download="model.blend">Download .blend</a>
+      }
+    </div>
+  }
+</section>
+
+@if (store.error(); as msg) {
+  <p class="error" role="alert">{{ msg }} <a routerLink="/">Try again with a new photo.</a></p>
+}
+
+<h2>Agents</h2>
+<app-agent-lanes [lanes]="store.lanes()" />

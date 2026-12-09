@@ -1,32 +1,36 @@
-# React + TypeScript + Vite
+# Frontend — 3D Modelizer
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React 19 + TypeScript + Vite. Trois pages :
 
-Currently, two official plugins are available:
+| Route | Page |
+|---|---|
+| `/` | Import des images (glisser-déposer, sélecteur multiple, coller avec Ctrl+V) |
+| `/jobs/:jobId` | Suivi des agents en direct (SSE) |
+| `/jobs/:jobId/result` | Visionneuse 3D du `.glb` produit par Blender et téléchargements |
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Lancer
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev        # http://localhost:5173
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Par défaut, l'app tourne avec un **faux backend dans le navigateur** (badge « démo » dans l'en-tête).
+Tout le parcours fonctionne ; la page Résultat affiche une chaise de démonstration.
+
+Pour brancher le vrai backend (contrat : [`../docs/api/`](../docs/api/)) :
+
+```bash
+cp .env.example .env.local   # puis VITE_USE_MOCK=false
+npm run dev                  # /api/* est redirigé vers http://localhost:8000 (BACKEND_URL)
+```
+
+## Code
+
+- `src/api/types.ts` — types du contrat d'API (à garder alignés sur `docs/api/openapi.yaml`)
+- `src/api/http.ts` — client réel (fetch + EventSource)
+- `src/api/mock.ts` — faux backend conforme au contrat
+- `src/components/ModelViewer.tsx` — visionneuse three.js (`@react-three/fiber`, `@react-three/drei`) : orbite, vues prédéfinies, filaire, zoom
+- `src/pages/` — les trois pages
+
+Vérifications : `npm run build` (types + build) et `npm run lint`.

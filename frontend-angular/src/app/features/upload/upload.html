@@ -1,0 +1,60 @@
+<section class="intro">
+  <h1>From photo<br />to Blender model</h1>
+  <p>
+    Drop a photo of an object. A coordinator agent splits the work between specialists
+    (analysis, modelling, materials) who build the asset in Blender in front of you.
+  </p>
+</section>
+
+<form class="bench" (submit)="$event.preventDefault(); submit()">
+  <div
+    class="viewport"
+    [class.dragging]="dragging()"
+    [class.filled]="preview()"
+    (dragover)="onDragOver($event)"
+    (dragleave)="dragging.set(false)"
+    (drop)="onDrop($event)"
+  >
+    <span class="corner tl"></span><span class="corner tr"></span>
+    <span class="corner bl"></span><span class="corner br"></span>
+
+    @if (preview(); as src) {
+      <img [src]="src" [alt]="'Photo: ' + file()?.name" />
+      <button type="button" class="swap" (click)="clear()">Change photo</button>
+    } @else {
+      <label class="drop" for="photo">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 6 56 19v26L32 58 8 45V19Z M8 19l24 13 24-13 M32 32v26" />
+        </svg>
+        <span class="drop-title">Drop a photo here</span>
+        <span class="drop-hint">or click to pick one. JPG, PNG or WebP, up to 10 MB</span>
+      </label>
+    }
+    <input
+      #input
+      id="photo"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      (change)="onFileInput(input)"
+    />
+  </div>
+
+  <div class="controls">
+    <label for="prompt">Instructions for the agents <small>(optional)</small></label>
+    <textarea
+      id="prompt"
+      name="prompt"
+      rows="3"
+      [(ngModel)]="prompt"
+      placeholder="e.g. stylised low poly, ignore the background, real-world scale"
+    ></textarea>
+
+    @if (error(); as msg) {
+      <p class="error" role="alert">{{ msg }}</p>
+    }
+
+    <button type="submit" class="primary" [disabled]="!file() || submitting()">
+      {{ submitting() ? 'Sending…' : 'Generate the 3D model' }}
+    </button>
+  </div>
+</form>

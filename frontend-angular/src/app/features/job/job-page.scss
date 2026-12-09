@@ -1,0 +1,96 @@
+:host {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin: 0;
+  }
+}
+
+.job-id { margin: 0.35rem 0 0; color: var(--ink-soft); font-size: 0.9rem; }
+
+.back {
+  color: var(--ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+  &:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
+
+.progress {
+  height: 4px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+  span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.4s ease-out;
+  }
+}
+
+.stage {
+  position: relative;
+  height: min(52vh, 560px);
+  min-height: 340px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: radial-gradient(ellipse at 50% 40%, #f1f2f4, var(--panel) 70%);
+  overflow: hidden;
+}
+
+.viewer { position: absolute; inset: 0; }
+
+.source {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  margin: 0;
+  width: clamp(6rem, 16vw, 11rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0.35rem;
+  img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 2px; }
+  figcaption { font-size: 0.78rem; color: var(--ink-soft); padding: 0.3rem 0.1rem 0; }
+}
+
+.downloads {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn {
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.6rem 0.95rem;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  &:hover { background: var(--accent-deep); }
+  &:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  &.ghost { background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
+}
+
+.error { color: var(--accent-deep); font-weight: 500; margin: 0; a { color: inherit; } }
+
+h2 { font-size: 1.05rem; font-weight: 600; margin: 1rem 0 0; }

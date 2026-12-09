@@ -192,13 +192,18 @@ def build_swarm(ws: Workspace, bridge: BlenderBridge, client: anthropic.Anthropi
             task += "\n\nAttached photos (also available via view_image): " + ", ".join(
                 str(p.relative_to(ws.root)) for p in photos)
         log("Asset Director", 0, f"[delegate →] {agent.name}: {task.splitlines()[0][:140]}")
+        # job.progress also carries the specialist's status (agentId / agentStatus), so a front
+        # can show which agent is working. The Angular front ignores these extra fields.
+        progress = CORRECTION_PROGRESS if agent.messages else DELEGATION_PROGRESS[key]
         if on_event is not None:
-            if agent.messages:
-                on_event(make_event("job.progress", progress=CORRECTION_PROGRESS, text=f"Correction: {agent.name}"))
-            else:
-                on_event(make_event("job.progress", progress=DELEGATION_PROGRESS[key], text=f"{agent.name} at work"))
+            text = f"Correction: {agent.name}" if agent.messages else f"{agent.name} at work"
+            on_event(make_event("job.progress", progress=progress, text=text,
+                                agentId=key, agentStatus="running"))
         report = agent.run(task, attachments)
         log("Asset Director", 0, f"[reply ←] {agent.name}")
+        if on_event is not None:
+            on_event(make_event("job.progress", progress=progress, text=f"{agent.name} replied",
+                                agentId=key, agentStatus="done"))
         return ToolOutput.text(f"Report from {agent.name}:\n{report}")
 
     delegate_tool = Tool(

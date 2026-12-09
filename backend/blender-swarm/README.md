@@ -59,11 +59,15 @@ python server.py                       # puis dans le front : useMock: false, ng
 
 | Endpoint | Rôle |
 |---|---|
-| `POST /api/jobs` | multipart `image` (jpg/png/webp, ≤ 10 MB) + `prompt` optionnel, passé au swarm comme `--notes`. Réponse `201 {jobId, status: "queued"}` |
+| `POST /api/jobs` | multipart `image` (jpg/png/webp, ≤ 15 MB ; ou plusieurs `images`) + `prompt` optionnel, passé au swarm comme `--notes`. Réponse `201 {jobId, status: "queued"}` |
 | `GET /api/jobs/{id}` | statut `queued / running / succeeded / failed`, avec `artifacts` une fois le job réussi |
 | `GET /api/jobs/{id}/events` | flux SSE. L'historique est rejoué à la connexion, la reprise passe par `Last-Event-ID`, et le flux se ferme après `job.completed` ou `job.failed` |
 | `GET /api/jobs/{id}/artifacts` | `{glbUrl, blendUrl, previewPngUrl}` |
 | `GET /api/jobs/{id}/files/{asset.glb, asset.blend, preview.png}` | téléchargement des livrables |
+| `GET /api/jobs/{id}/result` | (extension) titre, dimensions, polygones, matériaux, rapport |
+| `GET /api/jobs/{id}/images/{n}` | (extension) photos envoyées |
+
+Le front React (`frontend/`, `VITE_USE_MOCK=false`) utilise aussi ce serveur, via quelques extensions compatibles avec le front Angular : plusieurs photos (`images` répété), statut de chaque agent, route `/result`. Voir la section *Extensions* de `docs/api-contract.md`.
 
 Correspondance avec les événements du swarm :
 

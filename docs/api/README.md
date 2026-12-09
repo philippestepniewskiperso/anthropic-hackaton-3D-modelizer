@@ -1,5 +1,9 @@
 # API contract — 3D Modelizer
 
+> **The real backend (`backend/blender-swarm/server.py`) implements [`../api-contract.md`](../api-contract.md) and its extensions, not this contract.**
+> The React front talks to it through `frontend/src/api/http.ts`, which translates its format into the types below.
+> This contract is still what the front's pages and its in-browser mock (`frontend/src/api/mock.ts`) use.
+
 Source of truth: [`openapi.yaml`](openapi.yaml). This page is the short version.
 Both humans and coding agents should read it before touching `backend/` or `frontend/`.
 

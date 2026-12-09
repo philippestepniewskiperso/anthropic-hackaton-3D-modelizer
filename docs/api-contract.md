@@ -73,3 +73,26 @@ The stream must end after `job.completed` or `job.failed`. The front closes the 
 ## CORS / dev
 
 In dev the front goes through the Angular proxy, so no CORS is needed. If the backend is called directly: allow `http://localhost:4200`.
+
+## Extensions (used by the React front `frontend/`)
+
+Additive: the fields and routes above are unchanged, a client that ignores these keeps working.
+
+- `POST /api/jobs` also accepts several photos as a repeated `images` field (up to 20, 15 MB each), and `note` as an alias of `prompt`. `image` and `images` can be combined.
+- `GET /api/jobs/{jobId}` also returns:
+  `progress` (0-100), `phase` (last progress text), `prompt`, `createdAt`, `finishedAt`,
+  `images: [{name, url, sizeBytes}]` and `agents: [{id, name, role, status}]` with `status` in `waiting | running | done | error`.
+  `name` is the value of the `agent` field in the events (`Coordinator`, `Analyser`, `Modeler`, `Texturer`).
+- `job.progress` events sent when a specialist starts or replies carry `agentId` (`analyser`, `modeler`, `texturer`) and `agentStatus` (`running` / `done`).
+- `job.completed` also carries `result`, served too by `GET /api/jobs/{jobId}/result` (`409` until the job has succeeded):
+  ```json
+  {
+    "title": "Chaise en bois", "category": "furniture", "report": "markdown report of the coordinator",
+    "durationS": 412, "dimensionsCm": { "x": 45, "y": 85, "z": 50 }, "polygonCount": 1234,
+    "materials": ["oak light"],
+    "files": [{ "name": "asset.glb", "format": "glb", "url": "/api/jobs/a1b2c3/files/asset.glb", "sizeBytes": 81234 }]
+  }
+  ```
+  `dimensionsCm`: `x` width, `y` height, `z` depth. Every field but `title` and `files` may be missing.
+- `GET /api/jobs/{jobId}/images/{index}`: the photos sent with the job, in upload order.
+- CORS allows `http://localhost:4200` and `http://localhost:5173` (`SWARM_CORS_ORIGINS`, comma separated).

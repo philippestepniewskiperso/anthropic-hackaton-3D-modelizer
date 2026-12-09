@@ -98,7 +98,7 @@ function CameraRig({ view, zoomStep, controls }: { view: { name: ViewName; n: nu
 
 export function ModelViewer({ url }: { url: string }) {
   const [wireframe, setWireframe] = useState(false)
-  const [autoRotate, setAutoRotate] = useState(true)
+  const [autoRotate, setAutoRotate] = useState(false)
   const [view, setView] = useState<{ name: ViewName; n: number }>({ name: 'iso', n: 0 })
   const [zoomStep, setZoomStep] = useState({ f: 1, n: 0 })
   const controls = useRef<OrbitControlsImpl | null>(null)

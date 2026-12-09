@@ -7,9 +7,10 @@ export function Header() {
   const { pathname } = useLocation()
   const jobId = routeJobId ?? getLastJobId()
 
-  const current = pathname.endsWith('/result') ? 3 : pathname.startsWith('/jobs/') ? 2 : 1
+  const current = pathname.endsWith('/result') ? 3 : pathname.endsWith('/images') ? 1 : pathname.startsWith('/jobs/') ? 2 : 1
   const steps = [
-    { n: 1, label: 'Import', to: '/' },
+    // Inside a job, step 1 shows the photos that were sent (read-only). A new job starts from the logo or that page.
+    { n: 1, label: 'Import', to: routeJobId ? `/jobs/${routeJobId}/images` : '/' },
     { n: 2, label: 'Agents', to: jobId ? `/jobs/${jobId}` : null },
     { n: 3, label: 'Résultat', to: jobId ? `/jobs/${jobId}/result` : null },
   ]

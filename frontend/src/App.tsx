@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import { BrowserRouter, Link, Outlet, Route, Routes, useParams } from 'react-router'
 import { Header } from './components/Header'
 import { AgentsPage } from './pages/AgentsPage'
+import { JobImagesPage } from './pages/JobImagesPage'
 import { ResultPage } from './pages/ResultPage'
 import { UploadPage } from './pages/UploadPage'
 
@@ -38,6 +39,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<UploadPage />} />
           <Route path="jobs/:jobId" element={<PerJob page={AgentsPage} />} />
+          <Route path="jobs/:jobId/images" element={<PerJob page={JobImagesPage} />} />
           <Route path="jobs/:jobId/result" element={<PerJob page={ResultPage} />} />
           <Route path="*" element={<NotFound />} />
         </Route>

@@ -15,7 +15,7 @@ dist/
 
 # Swarm runtime artefacts
 .specialist_ids.json
-.coordinator_id.json
+.skill_ids.json
 outputs/
 
 # Claude Code local settings

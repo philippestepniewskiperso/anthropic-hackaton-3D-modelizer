@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Résultat 3D</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1014}
+a{color:#8FB4FF}a:hover{color:#C2D6FF}
+.dl:hover{background:#232936}
+</style>
+</helmet>
+<div style="min-height: 900px; background: #0E1014; color: #E8EAEE; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 40px; border-bottom: 1px solid #22262F">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6E9BFF" stroke-width="1.6" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 12 21 7M12 12 3 7M12 12v10"/></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; letter-spacing: -0.01em">3D Modelizer</span>
+    </div>
+    <nav aria-label="Étapes" style="display: flex; flex-wrap: wrap; gap: 8px">
+      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; color: #9BA3B1; text-decoration: none; font-size: 14px; font-weight: 500; min-height: 24px"><span style="width: 22px; height: 22px; border-radius: 50%; border: 1px solid #3A404C; display: inline-flex; align-items: center; justify-content: center; font-size: 12px">1</span>Import</a>
+      <a href="Agents.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; color: #9BA3B1; text-decoration: none; font-size: 14px; font-weight: 500; min-height: 24px"><span style="width: 22px; height: 22px; border-radius: 50%; border: 1px solid #3A404C; display: inline-flex; align-items: center; justify-content: center; font-size: 12px">2</span>Agents</a>
+      <a href="Resultat.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #1C2433; color: #E8EAEE; text-decoration: none; font-size: 14px; font-weight: 500; min-height: 24px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #6E9BFF; color: #0E1014; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">3</span>Résultat</a>
+    </nav>
+  </header>
+
+  <main style="flex: 1; width: 100%; max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 32px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+    <section aria-label="Visionneuse 3D" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+      <div onPointerDown="{{down}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerLeave="{{up}}" style="position: relative; height: 680px; border-radius: 16px; border: 1px solid #22262F; background: #12151B; overflow: hidden; perspective: 1400px; cursor: {{cursor}}; touch-action: none; user-select: none">
+        <div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(#1A1E26 1px, transparent 1px), linear-gradient(90deg, #1A1E26 1px, transparent 1px); background-size: 40px 40px"></div>
+        <div role="img" aria-label="Modèle 3D d'une chaise en bois" style="position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX({{rx}}deg) rotateY({{ry}}deg) scale({{zoom}})">
+          <div style="position: absolute; left: -160px; top: -160px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,0)); transform: translateY(130px) rotateX(90deg)"></div>
+          <sc-for list="{{faces}}" as="f" hint-placeholder-count="6">
+            <div style="position: absolute; left: 0; top: 0; width: {{f.w}}px; height: {{f.h}}px; box-sizing: border-box; background: {{f.bg}}; border: {{f.border}}; transform: {{f.tf}}; backface-visibility: visible"></div>
+          </sc-for>
+        </div>
+        <div style="position: absolute; left: 16px; top: 16px; display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{views}}" as="v" hint-placeholder-count="4">
+            <button type="button" onClick="{{v.pick}}" style="background: rgba(23,26,33,.92); border: 1px solid #2E333E; color: #D5D9E0; border-radius: 8px; padding: 0 14px; height: 40px; font: inherit; font-size: 13px; cursor: pointer">{{v.label}}</button>
+          </sc-for>
+        </div>
+        <div style="position: absolute; right: 16px; top: 16px; display: flex; gap: 6px">
+          <button type="button" onClick="{{toggleWire}}" aria-pressed="{{wire}}" style="background: {{wireBg}}; border: 1px solid #2E333E; color: #D5D9E0; border-radius: 8px; padding: 0 14px; height: 40px; font: inherit; font-size: 13px; cursor: pointer">Filaire</button>
+          <button type="button" onClick="{{toggleSpin}}" aria-pressed="{{spin}}" style="background: {{spinBg}}; border: 1px solid #2E333E; color: #D5D9E0; border-radius: 8px; padding: 0 14px; height: 40px; font: inherit; font-size: 13px; cursor: pointer">Rotation auto</button>
+        </div>
+        <div style="position: absolute; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 6px">
+          <button type="button" onClick="{{zoomIn}}" aria-label="Zoomer" style="width: 44px; height: 44px; background: rgba(23,26,33,.92); border: 1px solid #2E333E; color: #D5D9E0; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" onClick="{{zoomOut}}" aria-label="Dézoomer" style="width: 44px; height: 44px; background: rgba(23,26,33,.92); border: 1px solid #2E333E; color: #D5D9E0; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        </div>
+        <p style="position: absolute; left: 16px; bottom: 16px; margin: 0; font-size: 13px; color: #8C94A3">Glissez pour faire pivoter · {{angleLabel}}</p>
+      </div>
+    </section>
+
+    <aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #5FD39A; font-weight: 500"><span style="width: 8px; height: 8px; border-radius: 50%; background: #5FD39A"></span>Modèle prêt</span>
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.02em">Chaise en bois</h1>
+        <p style="margin: 0; color: #9BA3B1; font-size: 15px; line-height: 1.5">Reconstruite à partir de 3 images par 5 agents, puis exportée depuis Blender.</p>
+      </div>
+
+      <dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #22262F; border: 1px solid #22262F; border-radius: 12px; overflow: hidden">
+        <div style="background: #171A21; padding: 14px 16px"><dt style="font-size: 12px; color: #8C94A3">Dimensions</dt><dd style="margin: 4px 0 0; font-size: 15px; font-weight: 500">45 × 50 × 85 cm</dd></div>
+        <div style="background: #171A21; padding: 14px 16px"><dt style="font-size: 12px; color: #8C94A3">Polygones</dt><dd style="margin: 4px 0 0; font-size: 15px; font-weight: 500">[NB POLYGONES]</dd></div>
+        <div style="background: #171A21; padding: 14px 16px"><dt style="font-size: 12px; color: #8C94A3">Matériau</dt><dd style="margin: 4px 0 0; font-size: 15px; font-weight: 500">Chêne clair</dd></div>
+        <div style="background: #171A21; padding: 14px 16px"><dt style="font-size: 12px; color: #8C94A3">Durée</dt><dd style="margin: 4px 0 0; font-size: 15px; font-weight: 500">1 min 48 s</dd></div>
+      </dl>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #C9CED7">Télécharger</h2>
+        <a class="dl" href="#" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 10px; background: #6E9BFF; color: #0B0D11; text-decoration: none; font-weight: 600; font-size: 15px">chaise.glb<span style="font-weight: 500; font-size: 13px">glTF · web, AR</span></a>
+        <a class="dl" href="#" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 10px; background: #1A1E26; border: 1px solid #2E333E; color: #E8EAEE; text-decoration: none; font-weight: 500; font-size: 15px">chaise.blend<span style="color: #9BA3B1; font-size: 13px">Projet Blender</span></a>
+        <a class="dl" href="#" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 10px; background: #1A1E26; border: 1px solid #2E333E; color: #E8EAEE; text-decoration: none; font-weight: 500; font-size: 15px">chaise.stl<span style="color: #9BA3B1; font-size: 13px">Impression 3D</span></a>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #C9CED7">Images sources</h2>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <div style="aspect-ratio: 1; border-radius: 8px; background: #1E222B; display: flex; align-items: flex-end; padding: 6px; box-sizing: border-box; font-size: 11px; color: #9BA3B1">face</div>
+          <div style="aspect-ratio: 1; border-radius: 8px; background: #1E222B; display: flex; align-items: flex-end; padding: 6px; box-sizing: border-box; font-size: 11px; color: #9BA3B1">profil</div>
+          <div style="aspect-ratio: 1; border-radius: 8px; background: #1E222B; display: flex; align-items: flex-end; padding: 6px; box-sizing: border-box; font-size: 11px; color: #9BA3B1">dessus</div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto">
+        <a href="Main.dc.html" style="flex: 1 1 140px; text-align: center; padding: 12px 16px; border-radius: 10px; border: 1px solid #3A404C; color: #E8EAEE; text-decoration: none; font-size: 14px; font-weight: 500">Nouvelle modélisation</a>
+        <a href="Agents.dc.html" style="flex: 1 1 140px; text-align: center; padding: 12px 16px; border-radius: 10px; border: 1px solid #3A404C; color: #E8EAEE; text-decoration: none; font-size: 14px; font-weight: 500">Revoir le journal</a>
+      </div>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { rx: -18, ry: 35, zoom: 1.4, wire: false, spin: true, drag: null };
+    // [cx, cy, cz, w, h, d] in px (3 px ≈ 1 cm), y points down, floor at y = 128
+    this.BOXES = [
+      [0, 0, 0, 135, 12, 150],
+      [-61, 67, 69, 12, 122, 12], [61, 67, 69, 12, 122, 12],
+      [-61, 67, -69, 12, 122, 12], [61, 67, -69, 12, 122, 12],
+      [-61, -66, -69, 12, 121, 12], [61, -66, -69, 12, 121, 12],
+      [0, -114, -69, 110, 24, 10], [0, -40, -69, 110, 12, 10],
+      [-30, -75, -69, 8, 58, 6], [0, -75, -69, 8, 58, 6], [30, -75, -69, 8, 58, 6],
+      [0, 90, 69, 110, 8, 8], [0, 90, -69, 110, 8, 8]
+    ];
+    this.SHADE = { top: '#DDAE76', bottom: '#7E5430', front: '#C38D55', back: '#9A6A3D', left: '#AD7A47', right: '#B58150' };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => { if (this.state.spin && !this.state.drag) this.setState({ ry: (this.state.ry + 0.6) % 360 }); }, 30);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  faces() {
+    const out = [], wire = this.state.wire;
+    this.BOXES.forEach((b) => {
+      const [x, y, z, w, h, d] = b;
+      const at = (fw, fh) => 'translate3d(' + (x - fw / 2) + 'px,' + (y - fh / 2) + 'px,' + z + 'px) ';
+      [
+        ['front', w, h, 'translateZ(' + d / 2 + 'px)'],
+        ['back', w, h, 'rotateY(180deg) translateZ(' + d / 2 + 'px)'],
+        ['right', d, h, 'rotateY(90deg) translateZ(' + w / 2 + 'px)'],
+        ['left', d, h, 'rotateY(-90deg) translateZ(' + w / 2 + 'px)'],
+        ['top', w, d, 'rotateX(90deg) translateZ(' + h / 2 + 'px)'],
+        ['bottom', w, d, 'rotateX(-90deg) translateZ(' + h / 2 + 'px)']
+      ].forEach((f) => out.push({
+        w: f[1], h: f[2], tf: at(f[1], f[2]) + f[3],
+        bg: wire ? 'transparent' : this.SHADE[f[0]],
+        border: wire ? '1px solid #6E9BFF' : '1px solid rgba(60,36,16,.35)'
+      }));
+    });
+    return out;
+  }
+  renderVals() {
+    const s = this.state;
+    const set = (rx, ry) => () => this.setState({ rx, ry, spin: false });
+    return {
+      faces: this.faces(),
+      rx: s.rx, ry: s.ry, zoom: s.zoom, wire: s.wire, spin: s.spin,
+      cursor: s.drag ? 'grabbing' : 'grab',
+      wireBg: s.wire ? '#25324A' : 'rgba(23,26,33,.92)',
+      spinBg: s.spin ? '#25324A' : 'rgba(23,26,33,.92)',
+      angleLabel: 'azimut ' + Math.round(((s.ry % 360) + 360) % 360) + '°',
+      views: [
+        { label: 'Face', pick: set(0, 0) }, { label: 'Profil', pick: set(0, 90) },
+        { label: 'Dessus', pick: set(-89, 0) }, { label: 'Iso', pick: set(-25, 40) }
+      ],
+      toggleWire: () => this.setState({ wire: !s.wire }),
+      toggleSpin: () => this.setState({ spin: !s.spin }),
+      zoomIn: () => this.setState({ zoom: Math.min(2.4, s.zoom + 0.2) }),
+      zoomOut: () => this.setState({ zoom: Math.max(0.6, s.zoom - 0.2) }),
+      down: (e) => this.setState({ drag: { x: e.clientX, y: e.clientY, rx: s.rx, ry: s.ry } }),
+      move: (e) => { const d = this.state.drag; if (!d) return; this.setState({ ry: d.ry + (e.clientX - d.x) * 0.5, rx: Math.max(-89, Math.min(30, d.rx - (e.clientY - d.y) * 0.4)) }); },
+      up: () => { if (this.state.drag) this.setState({ drag: null }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

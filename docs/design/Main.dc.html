@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Import des images</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1014}
+a{color:#8FB4FF}a:hover{color:#C2D6FF}
+.drop:hover{border-color:#6E9BFF}
+.thumb-x:hover{background:#2A2F3A}
+</style>
+</helmet>
+<div style="min-height: 940px; background: #0E1014; color: #E8EAEE; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 40px; border-bottom: 1px solid #22262F">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6E9BFF" stroke-width="1.6" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 12 21 7M12 12 3 7M12 12v10"/></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; letter-spacing: -0.01em">3D Modelizer</span>
+    </div>
+    <nav aria-label="Étapes" style="display: flex; flex-wrap: wrap; gap: 8px">
+      <a href="Main.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #1C2433; color: #E8EAEE; text-decoration: none; font-size: 14px; font-weight: 500; min-height: 24px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #6E9BFF; color: #0E1014; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">1</span>Import</a>
+      <a href="Agents.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; color: #9BA3B1; text-decoration: none; font-size: 14px; font-weight: 500; min-height: 24px"><span style="width: 22px; height: 22px; border-radius: 50%; border: 1px solid #3A404C; display: inline-flex; align-items: center; justify-content: center; font-size: 12px">2</span>Agents</a>
+      <a href="Resultat.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; color: #9BA3B1; text-decoration: none; font-size: 14px; font-weight: 500; min-height: 24px"><span style="width: 22px; height: 22px; border-radius: 50%; border: 1px solid #3A404C; display: inline-flex; align-items: center; justify-content: center; font-size: 12px">3</span>Résultat</a>
+    </nav>
+  </header>
+
+  <main style="flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 48px 40px 40px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 600; letter-spacing: -0.02em">Importez vos images</h1>
+      <p style="margin: 0; color: #9BA3B1; font-size: 16px; line-height: 1.5; max-width: 640px">Une ou plusieurs photos de l'objet, idéalement sous différents angles. Les agents s'en servent pour reconstruire le modèle dans Blender.</p>
+    </div>
+
+    <label class="drop" onDragOver="{{onDragOver}}" onDragLeave="{{onDragLeave}}" onDrop="{{onDrop}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 48px 24px; border: 2px dashed {{dropBorder}}; border-radius: 16px; background: {{dropBg}}; cursor: pointer; text-align: center; transition: border-color .15s, background .15s">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#6E9BFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Glissez-déposez vos images ici</span>
+      <span style="color: #9BA3B1; font-size: 14px">ou <span style="color: #8FB4FF; text-decoration: underline">parcourez vos fichiers</span> · JPG, PNG, WEBP · jusqu'à 20 images</span>
+      <input type="file" accept="image/*" multiple="multiple" onChange="{{onPick}}" style="position: absolute; width: 1px; height: 1px; opacity: 0">
+    </label>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #C9CED7">{{countLabel}}</h2>
+      <sc-if value="{{hasFiles}}" hint-placeholder-val="{{ true }}">
+        <button type="button" onClick="{{clearAll}}" style="background: none; border: 1px solid #3A404C; color: #C9CED7; border-radius: 8px; padding: 10px 14px; font: inherit; font-size: 14px; cursor: pointer; min-height: 44px">Tout retirer</button>
+      </sc-if>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px">
+      <sc-for list="{{files}}" as="f" hint-placeholder-count="4">
+        <figure style="margin: 0; background: #171A21; border: 1px solid #22262F; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column">
+          <div style="position: relative; aspect-ratio: 4 / 3; background: #1E222B; display: flex; align-items: center; justify-content: center">
+            <sc-if value="{{f.src}}" hint-placeholder-val="{{ false }}">
+              <img src="{{f.src}}" alt="{{f.name}}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+            </sc-if>
+            <sc-if value="{{f.demo}}" hint-placeholder-val="{{ true }}">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#4A5160" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg>
+            </sc-if>
+            <button type="button" class="thumb-x" onClick="{{f.remove}}" aria-label="Retirer {{f.name}}" style="position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 8px; border: none; background: rgba(14,16,20,.8); color: #E8EAEE; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          </div>
+          <figcaption style="padding: 10px 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 13px">
+            <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #E8EAEE">{{f.name}}</span>
+            <span style="color: #8C94A3; flex-shrink: 0">{{f.size}}</span>
+          </figcaption>
+        </figure>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; padding-top: 8px; border-top: 1px solid #22262F">
+      <div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 360px; padding-top: 20px">
+        <label for="note" style="font-size: 14px; font-weight: 500; color: #C9CED7">Précisions pour les agents (facultatif)</label>
+        <input id="note" type="text" placeholder="Ex. : chaise en bois, hauteur 85 cm" style="background: #171A21; border: 1px solid #2E333E; border-radius: 10px; padding: 12px 14px; color: #E8EAEE; font: inherit; font-size: 15px; min-height: 20px">
+      </div>
+      <a href="Agents.dc.html" style="display: inline-flex; align-items: center; gap: 10px; background: #6E9BFF; color: #0B0D11; text-decoration: none; padding: 14px 24px; border-radius: 10px; font-weight: 600; font-size: 15px; min-height: 20px">Lancer la modélisation<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":940}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      over: false,
+      files: [
+        { id: 'd1', name: 'face.jpg', size: '2,4 Mo', demo: true },
+        { id: 'd2', name: 'profil-gauche.jpg', size: '2,1 Mo', demo: true },
+        { id: 'd3', name: 'dessus.png', size: '3,8 Mo', demo: true }
+      ]
+    };
+  }
+  fmt(n) { return n > 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' Mo' : Math.round(n / 1024) + ' Ko'; }
+  add(list) {
+    const added = Array.from(list || []).filter((f) => f.type.indexOf('image/') === 0).map((f, i) => ({
+      id: Date.now() + '-' + i, name: f.name, size: this.fmt(f.size), src: URL.createObjectURL(f)
+    }));
+    this.setState({ files: this.state.files.concat(added), over: false });
+  }
+  renderVals() {
+    const files = this.state.files.map((f) => ({ ...f, remove: () => this.setState({ files: this.state.files.filter((x) => x.id !== f.id) }) }));
+    const n = files.length;
+    return {
+      files,
+      hasFiles: n > 0,
+      countLabel: n === 0 ? 'Aucune image pour le moment' : n + (n > 1 ? ' images prêtes' : ' image prête'),
+      dropBorder: this.state.over ? '#6E9BFF' : '#3A404C',
+      dropBg: this.state.over ? '#161D2B' : '#13161C',
+      onPick: (e) => { this.add(e.target.files); e.target.value = ''; },
+      onDragOver: (e) => { e.preventDefault(); if (!this.state.over) this.setState({ over: true }); },
+      onDragLeave: () => this.setState({ over: false }),
+      onDrop: (e) => { e.preventDefault(); this.add(e.dataTransfer.files); },
+      clearAll: () => this.setState({ files: [] })
+    };
+  }
+}
+</script>
+</body>
+</html>

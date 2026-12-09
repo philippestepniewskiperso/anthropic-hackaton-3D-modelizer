@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Suivi des agents</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1014}
+a{color:#8FB4FF}a:hover{color:#C2D6FF}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.live{animation:pulse 1.2s ease-in-out infinite}
+</style>
+</helmet>
+<div style="min-height: 920px; background: #0E1014; color: #E8EAEE; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 40px; border-bottom: 1px solid #22262F">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6E9BFF" stroke-width="1.6" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 12 21 7M12 12 3 7M12 12v10"/></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; letter-spacing: -0.01em">3D Modelizer</span>
+    </div>
+    <nav aria-label="Étapes" style="display: flex; flex-wrap: wrap; gap: 8px">
+      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; color: #9BA3B1; text-decoration: none; font-size: 14px; font-weight: 500; min-height: 24px"><span style="width: 22px; height: 22px; border-radius: 50%; border: 1px solid #3A404C; display: inline-flex; align-items: center; justify-content: center; font-size: 12px">1</span>Import</a>
+      <a href="Agents.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #1C2433; color: #E8EAEE; text-decoration: none; font-size: 14px; font-weight: 500; min-height: 24px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #6E9BFF; color: #0E1014; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">2</span>Agents</a>
+      <a href="Resultat.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; color: #9BA3B1; text-decoration: none; font-size: 14px; font-weight: 500; min-height: 24px"><span style="width: 22px; height: 22px; border-radius: 50%; border: 1px solid #3A404C; display: inline-flex; align-items: center; justify-content: center; font-size: 12px">3</span>Résultat</a>
+    </nav>
+  </header>
+
+  <main style="flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 40px 40px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 600; letter-spacing: -0.02em">Les agents travaillent</h1>
+        <p style="margin: 0; color: #9BA3B1; font-size: 16px">3 images · lancé à 14:02 · temps écoulé {{elapsed}}</p>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap">
+        <button type="button" onClick="{{restart}}" style="background: none; border: 1px solid #3A404C; color: #C9CED7; border-radius: 10px; padding: 12px 18px; font: inherit; font-size: 14px; cursor: pointer; min-height: 44px">Rejouer la démo</button>
+        <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+          <a href="Resultat.dc.html" style="display: inline-flex; align-items: center; gap: 10px; background: #6E9BFF; color: #0B0D11; text-decoration: none; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; min-height: 20px">Voir le résultat<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </sc-if>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; font-size: 14px; color: #C9CED7"><span>{{phase}}</span><span>{{pct}} %</span></div>
+      <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}" aria-label="Progression globale" style="height: 8px; border-radius: 999px; background: #1E222B; overflow: hidden">
+        <div style="height: 100%; width: {{pctWidth}}; background: #6E9BFF; border-radius: 999px; transition: width .6s ease"></div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <section aria-label="Agents" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+        <sc-for list="{{agents}}" as="a" hint-placeholder-count="5">
+          <article style="background: #171A21; border: 1px solid {{a.border}}; border-radius: 14px; padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start">
+            <div style="width: 40px; height: 40px; border-radius: 10px; background: #1E2533; color: #8FB4FF; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; flex-shrink: 0">{{a.initials}}</div>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+                <h2 style="margin: 0; font-size: 16px; font-weight: 600">{{a.name}}</h2>
+                <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: {{a.statusColor}}; flex-shrink: 0">
+                  <span class="{{a.dotClass}}" style="width: 8px; height: 8px; border-radius: 50%; background: {{a.statusColor}}"></span>{{a.status}}
+                </span>
+              </div>
+              <p style="margin: 0; font-size: 14px; color: #9BA3B1; line-height: 1.45">{{a.task}}</p>
+              <div style="height: 4px; border-radius: 999px; background: #232833; overflow: hidden; margin-top: 4px">
+                <div style="height: 100%; width: {{a.bar}}; background: {{a.statusColor}}; transition: width .6s ease"></div>
+              </div>
+            </div>
+          </article>
+        </sc-for>
+      </section>
+
+      <section aria-label="Journal d'activité" style="flex: 1 1 460px; min-width: 0; background: #0A0C0F; border: 1px solid #22262F; border-radius: 14px; display: flex; flex-direction: column">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid #22262F">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 600">Journal d'activité</h2>
+          <span style="font-size: 13px; color: #8C94A3">{{logCount}} événements</span>
+        </div>
+        <ol style="list-style: none; margin: 0; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; height: 470px; overflow-y: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; line-height: 1.5">
+          <sc-for list="{{logs}}" as="l" hint-placeholder-count="6">
+            <li style="display: flex; gap: 12px">
+              <span style="color: #6B7280; flex-shrink: 0">{{l.time}}</span>
+              <span style="color: #8FB4FF; flex-shrink: 0; width: 92px">{{l.who}}</span>
+              <span style="color: #D5D9E0">{{l.msg}}</span>
+            </li>
+          </sc-for>
+        </ol>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":920}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { t: 0 };
+    this.AGENTS = [
+      { id: 'coord', initials: 'CO', name: 'Coordinateur', task: 'Répartit le travail entre les spécialistes et valide chaque étape.', start: 0, end: 18 },
+      { id: 'vision', initials: 'AI', name: 'Analyste d’images', task: 'Détecte l’objet, ses contours et les angles de prise de vue.', start: 1, end: 6 },
+      { id: 'geo', initials: 'GÉ', name: 'Géomètre', task: 'Estime les proportions et construit le maillage de base.', start: 5, end: 11 },
+      { id: 'blender', initials: 'BL', name: 'Scripteur Blender', task: 'Génère et exécute le script Python bpy, applique matériaux et textures.', start: 10, end: 16 },
+      { id: 'critic', initials: 'CR', name: 'Critique', task: 'Compare le rendu aux images d’origine et demande des corrections.', start: 14, end: 18 }
+    ];
+    this.LOGS = [
+      [0, 'Coordinateur', 'Tâche reçue : 3 images, objet « chaise en bois ».'],
+      [1, 'Analyste', 'Analyse de face.jpg : objet isolé, fond retiré.'],
+      [3, 'Analyste', 'profil-gauche.jpg et dessus.png alignés sur un même repère.'],
+      [5, 'Analyste', 'Silhouettes extraites (3/3). Transmis au Géomètre.'],
+      [6, 'Géomètre', 'Proportions estimées : 45 × 50 × 85 cm.'],
+      [8, 'Géomètre', 'Maillage de base : 4 pieds, assise, dossier à barreaux.'],
+      [10, 'Coordinateur', 'Géométrie validée. Passage à Blender.'],
+      [11, 'Blender', 'Script bpy généré (212 lignes), exécution en cours…'],
+      [13, 'Blender', 'Matériau « chêne clair » appliqué, UV dépliés.'],
+      [15, 'Critique', 'Écart détecté : dossier 6 % trop haut. Correction demandée.'],
+      [16, 'Blender', 'Dossier ajusté. Export chaise.glb et chaise.blend.'],
+      [17, 'Critique', 'Rendu conforme aux images d’origine.'],
+      [18, 'Coordinateur', 'Modèle prêt. Terminé en 1 min 48 s.']
+    ];
+    this.MAX = 18;
+  }
+  componentDidMount() { this.timer = setInterval(() => { if (this.state.t < this.MAX) this.setState({ t: this.state.t + 1 }); }, 900); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const t = this.state.t;
+    const agents = this.AGENTS.map((a) => {
+      const done = t >= a.end, running = !done && t >= a.start;
+      const p = done ? 100 : running ? Math.round(((t - a.start) / (a.end - a.start)) * 100) : 0;
+      return { ...a,
+        status: done ? 'Terminé' : running ? 'En cours' : 'En attente',
+        statusColor: done ? '#5FD39A' : running ? '#6E9BFF' : '#7A8291',
+        dotClass: running ? 'live' : '',
+        border: running ? '#34508A' : '#22262F',
+        bar: p + '%' };
+    });
+    const logs = this.LOGS.filter((l) => l[0] <= t).map((l) => {
+      const s = 2 + l[0] * 6;
+      return { time: '14:0' + (2 + Math.floor(s / 60)) + ':' + String(s % 60).padStart(2, '0'), who: l[1], msg: l[2] };
+    }).reverse();
+    const running = agents.filter((a) => a.status === 'En cours' && a.id !== 'coord').map((a) => a.name);
+    const pct = Math.round((t / this.MAX) * 100);
+    const secs = t * 6;
+    return {
+      agents, logs, pct, pctWidth: pct + '%', logCount: logs.length,
+      done: t >= this.MAX,
+      phase: t >= this.MAX ? 'Modèle terminé' : running.length ? 'En cours : ' + running.join(', ') : 'Préparation…',
+      elapsed: Math.floor(secs / 60) + ' min ' + String(secs % 60).padStart(2, '0') + ' s',
+      restart: () => this.setState({ t: 0 })
+    };
+  }
+}
+</script>
+</body>
+</html>
